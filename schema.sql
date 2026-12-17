@@ -1,0 +1,42 @@
+PRAGMA foreign_keys = ON;
+
+DROP TABLE IF EXISTS ORDER_ITEMS;
+DROP TABLE IF EXISTS ORDERS;
+DROP TABLE IF EXISTS PRODUCTS;
+DROP TABLE IF EXISTS CUSTOMERS;
+
+CREATE TABLE CUSTOMERS (
+    Customer_Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_name VARCHAR(100) NOT NULL,
+    customer_email VARCHAR(100) UNIQUE NOT NULL,
+    city VARCHAR(50) NOT NULL,
+    customer_phone VARCHAR(15),
+    customer_address VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE PRODUCTS (
+    Product_Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_category VARCHAR(50) NOT NULL,
+    product_name VARCHAR(100) NOT NULL,
+    product_description VARCHAR(255),
+    product_price DECIMAL(10, 2) NOT NULL CHECK (product_price >= 0),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE ORDERS (
+    Order_Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    customer_id INTEGER NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES CUSTOMERS(Customer_Id)
+);
+
+CREATE TABLE ORDER_ITEMS (
+    order_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    unit_price DECIMAL(10, 2) NOT NULL CHECK (unit_price >= 0),
+    FOREIGN KEY (order_id) REFERENCES ORDERS(Order_Id),
+    FOREIGN KEY (product_id) REFERENCES PRODUCTS(Product_Id)
+);
